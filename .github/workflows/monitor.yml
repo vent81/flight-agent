@@ -1,4 +1,5 @@
 name: Flight Agent Monitor
+
 on:
   schedule:
     - cron: "0 */6 * * *"
@@ -19,6 +20,8 @@ jobs:
       - name: Esegui agente voli
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           CALLMEBOT_PHONE: ${{ secrets.CALLMEBOT_PHONE }}
           CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
@@ -34,5 +37,3 @@ jobs:
           git add data/flights.db docs/index.html
           git commit -m "Update flight history & dashboard" || exit 0
           git push
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-        TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
