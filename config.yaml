@@ -1,0 +1,71 @@
+origin: "LIS"
+
+hubs:
+  milan:
+    name: "Area Milano"
+    airports: ["MXP", "LIN", "BGY"]
+    primary: "MXP"
+    max_stops: 0          # 0 = solo diretti
+    via_airports: []
+  rome:
+    name: "Area Roma"
+    airports: ["FCO", "CIA"]
+    primary: "FCO"
+    max_stops: 0
+    via_airports: []
+  genoa:
+    name: "Genova (opzionale)"
+    airports: ["GOA"]
+    primary: "GOA"
+    max_stops: 1          # consente 1 scalo
+    via_airports: ["BCN", "MAD"]  # scalo in Spagna
+
+search:
+  min_days_ahead: 60      # minimo 2 mesi avanti
+  max_days_ahead: 365     # fino a 12 mesi avanti
+  trip_durations: [4, 7, 10]   # durate tipiche A/R e Open-Jaw (giorni)
+  sample_dates_per_run: 6      # date campionate per esecuzione (risparmia quote API)
+  discount_threshold: 0.50     # 50% di risparmio rispetto alla media stagionale
+  provider: "hybrid"           # "serpapi" | "fast_flights" | "hybrid"
+
+trains:
+  # Coppie di aree collegabili in treno per Open-Jaw
+  pairs:
+    - from_hub: "rome"
+      to_hub: "milan"
+      origin_station: "Roma Termini"
+      dest_station: "Milano Centrale"
+      fallback_price_eur: 36.0   # stima realistica Frecciarossa/Italo >60gg prima
+      airport_transfer_eur: 14.0 # stima Leonardo Express / Malpensa Express / navette
+    - from_hub: "milan"
+      to_hub: "rome"
+      origin_station: "Milano Centrale"
+      dest_station: "Roma Termini"
+      fallback_price_eur: 36.0
+      airport_transfer_eur: 14.0
+    - from_hub: "genoa"
+      to_hub: "milan"
+      origin_station: "Genova Piazza Principe"
+      dest_station: "Milano Centrale"
+      fallback_price_eur: 18.0
+      airport_transfer_eur: 10.0
+    - from_hub: "milan"
+      to_hub: "genoa"
+      origin_station: "Milano Centrale"
+      dest_station: "Genova Piazza Principe"
+      fallback_price_eur: 18.0
+      airport_transfer_eur: 10.0
+
+baggage_estimates_per_leg_eur:
+  RYANAIR:    { cabin_10kg: 22, checked_20kg: 38 }
+  EASYJET:    { cabin_10kg: 26, checked_20kg: 42 }
+  WIZZ_AIR:   { cabin_10kg: 25, checked_20kg: 40 }
+  TAP:        { cabin_10kg: 0,  checked_20kg: 35 } # Discount include spesso bagaglio a mano
+  ITA:        { cabin_10kg: 0,  checked_20kg: 35 }
+  VUELING:    { cabin_10kg: 24, checked_20kg: 38 }
+  IBERIA:     { cabin_10kg: 0,  checked_20kg: 35 }
+  DEFAULT:    { cabin_10kg: 25, checked_20kg: 40 }
+
+notifications:
+  whatsapp_provider: "callmebot"  # "callmebot" oppure "meta"
+  weekly_report_weekday: 0        # 0 = Lunedì
